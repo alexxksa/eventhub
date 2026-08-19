@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-container">
+    <h2>➕ Додати нову подію в афішу</h2>
+    <form method="POST" enctype="multipart/form-data" class="event-form">
+        {{ form.hidden_tag() }}
+
+        <div class="form-group">
+            {{ form.title.label }}
+            {{ form.title(class="form-control") }}
+            {% for error in form.title.errors %}<span class="error-text">{{ error }}</span>{% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.event_type.label }}
+            {{ form.event_type(class="form-control") }}
+            {% for error in form.event_type.errors %}<span class="error-text">{{ error }}</span>{% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.description.label }}
+            {{ form.description(class="form-control", rows="4") }}
+            {% for error in form.description.errors %}<span class="error-text">{{ error }}</span>{% endfor %}
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                {{ form.event_date.label }}
+                {{ form.event_date(class="form-control", type="date") }}
+                {% for error in form.event_date.errors %}<span class="error-text">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="form-group">
+                {{ form.event_time.label }}
+                {{ form.event_time(class="form-control", type="time") }}
+                {% for error in form.event_time.errors %}<span class="error-text">{{ error }}</span>{% endfor %}
+            </div>
+        </div>
+
+        <div class="form-group">
+            {{ form.location.label }}
+            {{ form.location(class="form-control") }}
+            {% for error in form.location.errors %}<span class="error-text">{{ error }}</span>{% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.image.label }}
+            {{ form.image(class="form-control-file") }}
+            {% for error in form.image.errors %}<span class="error-text">{{ error }}</span>{% endfor %}
+        </div>
+
+        <div class="form-group checkbox-group">
+            {{ form.is_free() }}
+            {{ form.is_free.label }}
+        </div>
+
+        <div class="form-group" id="price-group">
+            {{ form.price.label }}
+            {{ form.price(class="form-control") }}
+            {% for error in form.price.errors %}<span class="error-text">{{ error }}</span>{% endfor %}
+        </div>
+
+        {{ form.submit(class="btn btn-submit") }}
+    </form>
+</div>
+
+<script>
+    const isFreeCheckbox = document.getElementById('is_free');
+    const priceGroup = document.getElementById('price-group');
+    
+    if(isFreeCheckbox && priceGroup) {
+        isFreeCheckbox.addEventListener('change', function() {
+            if(this.checked) {
+                priceGroup.style.display = 'none';
+            } else {
+                priceGroup.style.display = 'block';
+            }
+        });
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub — Афіша Подій</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="{{ url_for('index') }}" class="logo">🎉 EventHub</a>
+            <nav class="nav-links">
+                <a href="{{ url_for('index') }}">Головна</a>
+                <a href="{{ url_for('events') }}">Афіша подій</a>
+                <a href="{{ url_for('add_event') }}">Додати подію</a>
+                <a href="{{ url_for('about') }}">Про автора</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 EventHub. Усі права захищені. Розроблено для випускного проекту.</p>
+        </div>
+    </footer>
+</body>
+</html>

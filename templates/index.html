@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero">
+    <h1>Ласкаво просимо до EventHub!</h1>
+    <p>Ваш зручний провідник у світ кіносеансів, книжкових презентацій та яскравих зустрічей.</p>
+    <a href="{{ url_for('events') }}" class="btn">Переглянути всю афішу</a>
+</div>
+
+<h2>🔥 Найсвіжіші події</h2>
+<div class="events-grid">
+    {% if events %}
+        {% for event in events %}
+            <div class="event-card">
+                <img src="{{ url_for('static', filename='uploads/' + event.image) }}" alt="{{ event.title }}">
+                <div class="event-card-body">
+                    <span class="badge badge-{{ event.event_type }}">
+                        {% if event.event_type == 'movie' %}Кіно{% elif event.event_type == 'book' %}Книга{% else %}Захід{% endif %}
+                    </span>
+                    <h3>{{ event.title }}</h3>
+                    <p class="event-meta">📅 {{ event.event_date.strftime('%d.%m.%Y') }} о {{ event.event_time.strftime('%H:%M') }}</p>
+                    <p class="event-meta">📍 {{ event.location }}</p>
+                    <p class="event-price">
+                        {% if event.is_free %}<strong>Безкоштовно</strong>{% else %}Ціна: {{ event.price }} грн{% endif %}
+                    </p>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Поки що немає доданих подій. Станьте першим, хто додасть захід!</p>
+    {% endif %}
+</div>
+{% endblock %}
